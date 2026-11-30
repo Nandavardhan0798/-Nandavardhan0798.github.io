@@ -1,153 +1,237 @@
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile navigation toggle
-  const navToggle = document.getElementById("navToggle");
-  const primaryNav = document.getElementById("primaryNav");
-  const navLinks = document.querySelectorAll(".nav-link");
 
-  if (navToggle && primaryNav) {
-    navToggle.addEventListener("click", () => {
-      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!isExpanded));
-      primaryNav.classList.toggle("open");
-    });
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const navigationLinks = document.querySelectorAll(".nav-link");
 
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.setAttribute("aria-expanded", "false");
-        primaryNav.classList.remove("open");
-      });
-    });
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    menuToggle.classList.remove("active");
+    navLinks.classList.remove("show");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
   }
 
-  // 2. Highlight active section in navbar on scroll
-  const sections = document.querySelectorAll("main section[id]");
-  const updateActiveNav = () => {
-    const scrollPos = window.scrollY + 130;
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute("id");
-      const correspondingLink = document.querySelector(`.primary-nav a[href="#${id}"]`);
+  if (menuToggle && navLinks) {
 
-      if (correspondingLink) {
-        if (scrollPos >= top && scrollPos < top + height) {
-          correspondingLink.classList.add("active");
-        } else {
-          correspondingLink.classList.remove("active");
-        }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+    });
+
+    navigationLinks.forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      const clickedInsideMenu =
+        navLinks.contains(event.target) ||
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu) {
+        closeMenu();
       }
     });
-  };
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
 
-  // 3. Subtle section reveal on scroll
-  const revealItems = document.querySelectorAll(".reveal");
+  }
+
+
+  // ACTIVE NAVIGATION LINK
+  const sections = document.querySelectorAll("main section[id]");
+
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
         entries.forEach((entry) => {
+
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
+            const currentId = entry.target.id;
+
+            navigationLinks.forEach((link) => {
+              const isActive =
+                link.getAttribute("href") === `#${currentId}`;
+
+              link.classList.toggle("active", isActive);
+            });
           }
+
         });
       },
-      { threshold: 0.1 }
+      {
+        root: null,
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0
+      }
     );
-    revealItems.forEach((el) => observer.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("visible"));
-  }
 
-  // 4. One-click copy email button
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const copyFeedback = document.getElementById("copyFeedback");
-
-  if (copyEmailBtn && copyFeedback) {
-    copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.getAttribute("data-email") || "nandavardhan48@gmail.com";
-      try {
-        await navigator.clipboard.writeText(email);
-        copyFeedback.textContent = "Email address copied to clipboard.";
-        setTimeout(() => {
-          copyFeedback.textContent = "";
-        }, 3000);
-      } catch {
-        copyFeedback.textContent = "Email: nandavardhan48@gmail.com";
-      }
+    sections.forEach((section) => {
+      sectionObserver.observe(section);
     });
+
   }
 
-  // 5. Netlify Forms AJAX submission with fallback to mailto:
-  const contactForm = document.getElementById("contactForm");
-  const formStatus = document.getElementById("formStatus");
-  const submitFormBtn = document.getElementById("submitFormBtn");
 
-  if (contactForm && formStatus && submitFormBtn) {
-    contactForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  // REVEAL ANIMATIONS
+  const revealElements = document.querySelectorAll(
+    ".skill-card, .project-card, .about-card, .timeline-item"
+  );
 
-      const name = document.getElementById("senderName").value.trim();
-      const email = document.getElementById("senderEmail").value.trim();
-      const message = document.getElementById("messageBody").value.trim();
+  if ("IntersectionObserver" in window) {
 
-      formStatus.classList.remove("success", "error");
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
 
-      if (!name || !email || !message) {
-        formStatus.classList.add("error");
-        formStatus.textContent = "Please fill in your name, email address, and message.";
-        return;
-      }
+        entries.forEach((entry) => {
 
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        formStatus.classList.add("error");
-        formStatus.textContent = "Please enter a valid email address.";
-        return;
-      }
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
 
-      submitFormBtn.disabled = true;
-      submitFormBtn.textContent = "Sending...";
-      formStatus.textContent = "Submitting your message...";
-
-      const formData = new FormData(contactForm);
-      const encodedBody = new URLSearchParams(formData).toString();
-
-      try {
-        const response = await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: encodedBody
         });
 
-        if (response.ok) {
-          formStatus.classList.add("success");
-          formStatus.textContent = "Thank you! Your message has been sent successfully.";
-          contactForm.reset();
-        } else {
-          throw new Error("Form submission returned a non-OK status.");
-        }
-      } catch {
-        const subject = encodeURIComponent(`Data Analyst Inquiry from ${name}`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-        );
-        formStatus.classList.add("error");
-        formStatus.textContent =
-          "Direct form delivery requires Netlify hosting. Opening your default email app instead...";
-        window.location.href = `mailto:nandavardhan48@gmail.com?subject=${subject}&body=${body}`;
-      } finally {
-        submitFormBtn.disabled = false;
-        submitFormBtn.textContent = "Send Message";
+      },
+      {
+        threshold: 0.12
       }
+    );
+
+    revealElements.forEach((element) => {
+      element.classList.add("reveal");
+      revealObserver.observe(element);
     });
+
+  } else {
+
+    revealElements.forEach((element) => {
+      element.classList.add("revealed");
+    });
+
   }
 
-  // 6. Dynamic footer year
-  const yearSpan = document.getElementById("currentYear");
-  if (yearSpan) {
-    yearSpan.textContent = String(new Date().getFullYear());
+
+  // AUTOMATIC FOOTER YEAR
+  const currentYear = document.getElementById("currentYear");
+
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
   }
+
+
+  // CONTACT FORM
+  const contactForm = document.getElementById("contactForm");
+  const submitButton = document.getElementById("submitButton");
+  const formStatus = document.getElementById("formStatus");
+
+  if (contactForm && submitButton && formStatus) {
+
+    contactForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      // Browser validation
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+
+      const formEndpoint = contactForm.getAttribute("action");
+
+      // Do not submit until the real Formspree ID is configured
+      if (
+        !formEndpoint ||
+        formEndpoint.includes("YOUR_FORM_ID")
+      ) {
+
+        formStatus.textContent =
+          "Contact form setup is incomplete. Please configure your Formspree form ID.";
+
+        formStatus.className = "form-status error";
+        return;
+
+      }
+
+      const originalButtonText = submitButton.innerHTML;
+
+      submitButton.disabled = true;
+      submitButton.innerHTML = "Sending...";
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+
+      try {
+
+        const formData = new FormData(contactForm);
+
+        const response = await fetch(formEndpoint, {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json"
+          }
+        });
+
+        let result = {};
+
+        try {
+          result = await response.json();
+        } catch {
+          result = {};
+        }
+
+        if (response.ok) {
+
+          formStatus.textContent =
+            "Your message has been sent successfully. Thank you for contacting me!";
+
+          formStatus.className = "form-status success";
+
+          contactForm.reset();
+
+        } else {
+
+          const serverMessage =
+            result.errors?.map((error) => error.message).join(" ") ||
+            "Please try again later.";
+
+          formStatus.textContent =
+            `Unable to send your message. ${serverMessage}`;
+
+          formStatus.className = "form-status error";
+
+        }
+
+      } catch (error) {
+
+        formStatus.textContent =
+          "A network error occurred. Please check your internet connection and try again.";
+
+        formStatus.className = "form-status error";
+
+      } finally {
+
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+
+      }
+
+    });
+
+  }
+
 });
