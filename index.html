@@ -1,629 +1,649 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Portfolio of Nandavardhan Reddy Kopparthi, Entry-Level Data Analyst skilled in SQL, Google BigQuery, Power BI, DAX, and data analysis."
-  />
-  <title>Nandavardhan Reddy Kopparthi | Entry-Level Data Analyst</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <header class="site-header" id="top">
-    <div class="container nav-wrapper">
-      <a href="#home" class="brand-mark">NRK<span>.</span></a>
+  <meta name="description" content="Portfolio of Nandavardhan Reddy Kopparthi, an aspiring Data Analyst skilled in SQL, Excel, Power BI and Tableau.">
+
+  <meta name="author" content="Nandavardhan Reddy Kopparthi">
+  <meta name="theme-color" content="#080d1a">
+
+  <title>Nandavardhan Reddy | Data Analyst Portfolio</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="header">
+    <nav class="navbar container" aria-label="Main navigation">
+
+      <a href="#home" class="logo">
+        N<span>.</span>
+      </a>
 
       <button
-        type="button"
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Toggle navigation menu"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
         aria-expanded="false"
-        aria-controls="primaryNav"
-      >
+        aria-controls="navLinks"
+        type="button">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience-education" class="nav-link">Background</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#contact" class="nav-link nav-cta">Contact</a>
-      </nav>
-    </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Background</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="Resume.pdf" class="nav-resume" download="Resume.pdf">
+        Download CV <span aria-hidden="true">↓</span>
+      </a>
+
+    </nav>
   </header>
 
-  <main id="main-content">
-    <!-- HOME / HERO SECTION (Clean Intro + Photo + Core Stack Only) -->
-    <section class="hero-section" id="home">
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero section" id="home">
       <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <p class="eyebrow">Proddatur, Andhra Pradesh, India &bull; Open to Data Analyst Roles</p>
-          <h1 class="hero-title">Nandavardhan Reddy Kopparthi</h1>
-          <h2 class="hero-subtitle">Entry-Level Data Analyst</h2>
-          <p class="hero-summary">
-            Analytical graduate with an M.Sc. in Material Science (Polymer and Composite Materials)
-            from Germany, a B.E. in Mechanical Engineering, and hands-on research experience.
-            Skilled in SQL, Google BigQuery, Power BI, DAX, and Excel for data cleaning,
-            validation, exploratory analysis, and dashboard reporting.
+
+        <div class="hero-content">
+
+          <p class="eyebrow">
+            HELLO, I'M
           </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a
-              href="Nandavardhan_Reddy_Kopparthi_Resume.pdf"
-              download="Nandavardhan_Reddy_Kopparthi_Resume.pdf"
-              class="btn btn-secondary"
-              id="downloadResumeBtn"
-            >
+
+          <h1>
+            Nandavardhan<br>
+            <span>Reddy Kopparthi</span>
+          </h1>
+
+          <h2>Entry-Level Data Analyst</h2>
+
+          <p class="hero-description">
+            I enjoy transforming raw data into meaningful insights.
+            I use SQL, Excel, Power BI and Tableau to analyse data,
+            identify trends and support data-driven business decisions.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Projects
+            </a>
+
+            <a href="Resume.pdf" class="btn btn-outline" download="Resume.pdf">
               Download Resume
             </a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="social-links">
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="image-glow"></div>
+
+          <img
+            src="profile-photo.jpg"
+            alt="Profile photo of Nandavardhan Reddy"
+            class="profile-image"
+            onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';">
+
+          <div class="photo-fallback" id="photoFallback">
+            NR
+          </div>
+
+          <div class="image-caption">
+            <span class="status-dot"></span>
+            Open to Data Analyst Opportunities
           </div>
         </div>
 
-        <aside class="hero-profile-column reveal" aria-label="Profile Photo and Core Analytical Stack">
-          <div class="profile-frame">
-            <img
-              src="profile-photo.jpg"
-              alt="Portrait of Nandavardhan Reddy Kopparthi"
-              class="profile-photo"
-              width="210"
-              height="210"
-            />
-          </div>
-
-          <div class="hero-card">
-            <div class="snapshot-header">
-              <span class="status-indicator" aria-hidden="true"></span>
-              <span>Core Analytical Stack</span>
-            </div>
-            <ul class="snapshot-list">
-              <li>
-                <span class="snapshot-label">SQL &amp; Databases</span>
-                <span class="snapshot-value">MySQL 8, PostgreSQL, Google BigQuery</span>
-              </li>
-              <li>
-                <span class="snapshot-label">BI &amp; Visualization</span>
-                <span class="snapshot-value">Power BI, DAX, Tableau, Excel</span>
-              </li>
-              <li>
-                <span class="snapshot-label">Data Analysis</span>
-                <span class="snapshot-value">Data Cleaning, EDA, RFM &amp; Cohort Analysis</span>
-              </li>
-              <li>
-                <span class="snapshot-label">Research Background</span>
-                <span class="snapshot-value">Material Testing &amp; Technical Data Logs</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- ABOUT ME SECTION -->
+
+    <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">About Me</p>
-          <h2>Structured Problem-Solving from Laboratory Research to Data Analytics</h2>
+
+        <div class="section-heading">
+          <p class="eyebrow">GET TO KNOW ME</p>
+          <h2>About <span>Me</span></h2>
         </div>
 
         <div class="about-grid">
-          <article class="surface-card reveal">
-            <h3>Academic Foundation</h3>
-            <p>
-              I hold an M.Sc. in Material Science (Polymer and Composite Materials) from Hochschule
-              Kaiserslautern in Germany and a B.E. in Mechanical Engineering from Sathyabama
-              University in Chennai. My engineering education built a disciplined approach to testing
-              assumptions, validating measurements, and documenting reproducible results.
-            </p>
-          </article>
 
-          <article class="surface-card reveal">
-            <h3>Research &amp; Analytical Rigor</h3>
-            <p>
-              During my work as a Research Assistant in Germany on an Ariane Group-related research
-              project, I conducted laboratory experiments, evaluated material properties, and
-              organized technical datasets to support research objectives with accurate experimental
-              records.
-            </p>
-          </article>
+          <div class="about-card">
+            <h3>My Background</h3>
 
-          <article class="surface-card reveal">
-            <h3>Transition to Data Analytics</h3>
             <p>
-              Building on that quantitative background, I focused my practical projects on SQL
-              querying, data quality validation, customer segmentation, and interactive Power BI
-              dashboards to translate structured data into clear business insights.
+              I hold a Bachelor's degree in Mechanical Engineering and
+              a Master's degree in Polymer and Composite Materials from
+              Germany.
             </p>
-          </article>
+
+            <p>
+              My academic and research background helped me develop
+              analytical thinking, problem-solving and technical
+              documentation skills.
+            </p>
+
+            <p>
+              I am currently developing my career in Data Analytics,
+              focusing on SQL, spreadsheets, data visualization and
+              business intelligence.
+            </p>
+          </div>
+
+          <div class="about-card about-highlight">
+            <h3>What I Bring</h3>
+
+            <ul class="check-list">
+              <li>SQL-based data querying and analysis</li>
+              <li>Data cleaning and preparation</li>
+              <li>Exploratory data analysis</li>
+              <li>Dashboard development and visualization</li>
+              <li>Analytical thinking and problem-solving</li>
+              <li>Clear reporting and documentation</li>
+            </ul>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- TECHNICAL SKILLS SECTION -->
+
+    <!-- SKILLS -->
     <section class="section section-alt" id="skills">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Technical Skills</p>
-          <h2>Tools &amp; Methodologies</h2>
+
+        <div class="section-heading">
+          <p class="eyebrow">MY TECHNICAL TOOLKIT</p>
+          <h2>Skills & <span>Tools</span></h2>
+          <p class="section-description">
+            Technologies and techniques I use for data analysis and reporting.
+          </p>
         </div>
 
         <div class="skills-grid">
-          <div class="skill-card reveal">
-            <h3>SQL &amp; Databases</h3>
-            <ul class="tag-list">
-              <li>MySQL 8</li>
-              <li>PostgreSQL</li>
-              <li>Google BigQuery</li>
-              <li>JOINs</li>
-              <li>CTEs</li>
-              <li>Subqueries</li>
-              <li>Window Functions</li>
-              <li>Aggregations</li>
-              <li>CASE Statements</li>
-            </ul>
-          </div>
 
-          <div class="skill-card reveal">
-            <h3>BI &amp; Visualization</h3>
-            <ul class="tag-list">
-              <li>Power BI</li>
-              <li>DAX</li>
-              <li>Data Modeling</li>
-              <li>Dashboard Development</li>
-              <li>Tableau</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <div class="skill-icon">SQL</div>
+            <h3>SQL</h3>
+            <p>
+              MySQL, PostgreSQL, BigQuery, JOINs, CTEs,
+              subqueries, window functions and aggregations.
+            </p>
+          </article>
 
-          <div class="skill-card reveal">
+          <article class="skill-card">
+            <div class="skill-icon">EX</div>
+            <h3>Excel & Google Sheets</h3>
+            <p>
+              Pivot Tables, XLOOKUP, VLOOKUP, INDEX-MATCH,
+              SUMIFS, data cleaning and reporting.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">BI</div>
+            <h3>Power BI</h3>
+            <p>
+              Data modelling, Power Query, DAX, relationships,
+              interactive dashboards and KPI reporting.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">TB</div>
+            <h3>Tableau</h3>
+            <p>
+              Data visualization, calculated fields, filters,
+              table calculations and dashboard creation.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">DS</div>
             <h3>Data Analysis</h3>
-            <ul class="tag-list">
-              <li>Data Cleaning</li>
-              <li>Data Validation</li>
-              <li>Exploratory Data Analysis (EDA)</li>
-              <li>RFM Analysis</li>
-              <li>Cohort Analysis</li>
-              <li>Trend Analysis</li>
-              <li>Data Interpretation</li>
-            </ul>
-          </div>
+            <p>
+              Data cleaning, exploratory analysis,
+              trend identification and business insights.
+            </p>
+          </article>
 
-          <div class="skill-card reveal">
-            <h3>Excel &amp; Core Strengths</h3>
-            <ul class="tag-list">
-              <li>Microsoft Excel</li>
-              <li>Analytical Thinking</li>
-              <li>Problem-Solving</li>
-              <li>Technical Documentation</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <div class="skill-icon">LS</div>
+            <h3>Looker Studio</h3>
+            <p>
+              Reporting, data visualization and
+              interactive business dashboards.
+            </p>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS SECTION (All Project Metrics & Case Details Contained Here Only) -->
+
+    <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Projects</p>
-          <h2>Practical Data Analysis &amp; BI Work</h2>
-          <p class="section-subtext">
-            End-to-end SQL querying, data validation, customer segmentation, and Power BI reporting.
+
+        <div class="section-heading">
+          <p class="eyebrow">MY WORK</p>
+          <h2>Featured <span>Projects</span></h2>
+          <p class="section-description">
+            Practical projects demonstrating my data analysis skills.
           </p>
         </div>
 
-        <!-- PROJECT 1: E-COMMERCE -->
-        <article class="project-block reveal" id="project-ecommerce">
-          <div class="project-top-bar">
-            <div>
-              <span class="project-badge">SQL &bull; Google BigQuery &bull; Power BI</span>
-              <h3>E-Commerce Sales and Customer Analysis</h3>
-            </div>
-            <a
-              href="https://github.com/Nandavardhan0798/ecommerce-sql-powerbi-analysis"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              View GitHub Repository
-            </a>
-          </div>
+        <div class="projects-grid">
 
-          <div class="project-metrics-bar" aria-label="Dataset Scale and Verified Findings">
-            <div class="metric-box">
-              <span class="metric-num">250,000</span>
-              <span class="metric-label">Sales Records</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-num">40,000</span>
-              <span class="metric-label">Customers</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-num">2,000</span>
-              <span class="metric-label">Products</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-num">72.62%</span>
-              <span class="metric-label">Electronics Delivered Revenue</span>
-            </div>
-          </div>
+          <!-- PROJECT 1 -->
+          <article class="project-card">
 
-          <div class="project-details-grid">
-            <div class="detail-item">
-              <h4>Business Objective</h4>
+            <div class="project-number">PROJECT 01</div>
+
+            <div class="project-visual ecommerce-visual">
+              <span>ECOMMERCE</span>
+              <div class="visual-bars">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <h3>E-Commerce Sales Analysis</h3>
+
               <p>
-                Evaluate revenue drivers, product category performance, customer retention cohorts,
-                and geographic sales patterns across a multi-table e-commerce dataset.
+                Analysed e-commerce data to understand sales
+                performance, customer behaviour, product trends
+                and business performance.
               </p>
-            </div>
 
-            <div class="detail-item">
-              <h4>Dataset Overview</h4>
-              <p>
-                Structured transactional and master tables covering 250,000 sales records, 40,000
-                customers, and 2,000 products analyzed using SQL and Google BigQuery.
-              </p>
-            </div>
-
-            <div class="detail-item">
-              <h4>Tools &amp; Technologies</h4>
-              <p>
-                SQL, Google BigQuery, Power BI, Data Cleaning &amp; Validation, Exploratory Data
-                Analysis, RFM &amp; Cohort Analysis.
-              </p>
-            </div>
-
-            <div class="detail-item">
-              <h4>Analysis Performed</h4>
-              <p>
-                Performed data cleaning and validation, investigated data quality anomalies,
-                developed RFM customer segmentation and cohort retention analysis, and built
-                interactive Power BI dashboards.
-              </p>
-            </div>
-
-            <div class="detail-item">
-              <h4>Key Findings</h4>
-              <ul class="bullet-list">
-                <li>Electronics contributed 72.62% of total delivered revenue.</li>
-                <li>31.45% of customers were classified into At Risk or Lost segments.</li>
+              <h4>Key Activities</h4>
+              <ul>
+                <li>Data cleaning and preparation</li>
+                <li>Sales and category analysis</li>
+                <li>Customer and product performance analysis</li>
+                <li>KPI development and dashboard reporting</li>
               </ul>
+
+              <div class="tech-tags">
+                <span>SQL</span>
+                <span>Power BI</span>
+                <span>Excel</span>
+              </div>
+
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                View Project on GitHub ↗
+              </a>
             </div>
 
-            <div class="detail-item">
-              <h4>Business Recommendations</h4>
-              <p>
-                Target At Risk and Lost customer cohorts with re-engagement campaigns while
-                monitoring inventory availability and category concentration in high-performing
-                regions.
-              </p>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- PROJECT 2: CITIBANK BANKING -->
-        <article class="project-block reveal" id="project-citibank">
-          <div class="project-top-bar">
-            <div>
-              <span class="project-badge">SQL &bull; Google BigQuery</span>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card">
+
+            <div class="project-number">PROJECT 02</div>
+
+            <div class="project-visual banking-visual">
+              <span>BANKING ANALYTICS</span>
+              <div class="bank-visual">
+                <div class="bank-line"></div>
+                <div class="bank-line short"></div>
+                <div class="bank-line"></div>
+              </div>
+            </div>
+
+            <div class="project-content">
               <h3>Citibank Banking Data Analysis</h3>
-            </div>
-            <a
-              href="https://github.com/Nandavardhan0798"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              View GitHub Profile
-            </a>
-          </div>
 
-          <div class="project-details-grid">
-            <div class="detail-item">
-              <h4>Business Objective</h4>
               <p>
-                Analyze banking customer behavior, transaction patterns, account and credit product
-                usage, branch activity, and complaint records through relational SQL querying.
+                Used SQL in Google BigQuery to analyse banking
+                datasets and explore customer activity,
+                transactions, loans and credit card usage.
               </p>
-            </div>
 
-            <div class="detail-item">
-              <h4>Dataset Overview</h4>
-              <p>
-                Multi-table banking datasets spanning customers, accounts, transactions, loans,
-                credit cards, branches, and customer complaints queried in Google BigQuery.
-              </p>
-            </div>
+              <h4>Key Activities</h4>
+              <ul>
+                <li>Customer behaviour analysis</li>
+                <li>Transaction and monthly spending trends</li>
+                <li>Loan portfolio analysis</li>
+                <li>Credit card usage and complaint analysis</li>
+              </ul>
 
-            <div class="detail-item">
-              <h4>Tools &amp; Technologies</h4>
-              <p>
-                SQL, Google BigQuery, JOINs, CTEs, Subqueries, Aggregations, CASE Statements, and
-                Window Functions.
-              </p>
+              <div class="tech-tags">
+                <span>SQL</span>
+                <span>BigQuery</span>
+                <span>CTEs</span>
+                <span>Window Functions</span>
+              </div>
+
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                View Project on GitHub ↗
+              </a>
             </div>
 
-            <div class="detail-item">
-              <h4>Analysis Performed</h4>
-              <p>
-                Integrated relational tables using multi-table JOINs, CTEs, subqueries, CASE logic,
-                aggregations, and window functions to evaluate customer behavior and transaction
-                trends.
-              </p>
-            </div>
+          </article>
 
-            <div class="detail-item">
-              <h4>Key Findings</h4>
-              <p>
-                Structured SQL queries highlighted transaction distribution across account types,
-                credit and loan activity patterns, and recurring customer complaint categories.
-              </p>
-            </div>
-
-            <div class="detail-item">
-              <h4>Business Recommendations</h4>
-              <p>
-                Track recurring complaint categories by branch and product line, and monitor
-                transaction frequency segments to support service quality reviews.
-              </p>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & EDUCATION SECTION -->
-    <section class="section section-alt" id="experience-education">
+
+    <!-- EXPERIENCE AND EDUCATION -->
+    <section class="section section-alt" id="experience">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Background</p>
-          <h2>Experience &amp; Education</h2>
+
+        <div class="section-heading">
+          <p class="eyebrow">MY JOURNEY</p>
+          <h2>Experience & <span>Education</span></h2>
         </div>
 
-        <div class="timeline-grid">
-          <div class="timeline-column reveal">
-            <h3>Research Experience</h3>
-            <div class="timeline-card">
-              <div class="timeline-meta">
-                <span class="timeline-role">Research Assistant &ndash; Ariane Group-Related Research Project</span>
-                <span class="timeline-period">Germany &bull; 09/2024 &ndash; 03/2026</span>
-              </div>
-              <ul class="bullet-list">
-                <li>
-                  Conducted research activities and laboratory experiments under professor
-                  supervision.
-                </li>
-                <li>
-                  Collected, organized, and analyzed technical data to support research objectives.
-                </li>
-                <li>
-                  Performed material testing and evaluation to assess material properties and
-                  performance.
-                </li>
-                <li>
-                  Prepared technical documentation and research reports while maintaining accurate
-                  experimental records.
-                </li>
+        <div class="timeline">
+
+          <article class="timeline-item">
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-content">
+              <span class="timeline-label">RESEARCH EXPERIENCE</span>
+
+              <h3>Research & Technical Analysis</h3>
+
+              <p>
+                Worked for 18 months in a research centre on
+                technical research activities related to
+                aerospace materials.
+              </p>
+
+              <ul>
+                <li>Conducted laboratory experiments and material testing.</li>
+                <li>Collected, analysed and evaluated technical data.</li>
+                <li>Prepared research documentation and reports.</li>
+                <li>Applied analytical thinking to technical problems.</li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="timeline-column reveal">
-            <h3>Education</h3>
-            <div class="timeline-card">
-              <div class="timeline-meta">
-                <span class="timeline-role">M.Sc. in Material Science (Polymer and Composite Materials)</span>
-                <span class="timeline-period">Hochschule Kaiserslautern, Germany &bull; 04/2025 &ndash; 09/2025</span>
-              </div>
-              <p class="card-note">
-                Graduate program focused on polymer and composite materials, laboratory testing, and
-                technical data evaluation.
+
+          <article class="timeline-item">
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-content">
+              <span class="timeline-label">MASTER'S DEGREE</span>
+
+              <h3>Master's in Polymer & Composite Materials</h3>
+
+              <p>Germany</p>
+
+              <p>
+                Advanced academic study focused on polymer
+                materials, composites and technical research.
               </p>
             </div>
+          </article>
 
-            <div class="timeline-card">
-              <div class="timeline-meta">
-                <span class="timeline-role">B.E. in Mechanical Engineering</span>
-                <span class="timeline-period">Sathyabama University, Chennai &bull; 07/2015 &ndash; 04/2019</span>
-              </div>
-              <p class="card-note">
-                Undergraduate engineering degree building quantitative, analytical, and structured
-                problem-solving skills.
+
+          <article class="timeline-item">
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-content">
+              <span class="timeline-label">BACHELOR'S DEGREE</span>
+
+              <h3>Bachelor of Technology – Mechanical Engineering</h3>
+
+              <p>
+                Undergraduate engineering education with a
+                foundation in engineering principles,
+                technical analysis and problem-solving.
               </p>
             </div>
-          </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS & LANGUAGES SECTION -->
+
+    <!-- CERTIFICATIONS AND LANGUAGES -->
     <section class="section" id="certifications">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Credentials</p>
-          <h2>Certifications &amp; Languages</h2>
+
+        <div class="section-heading">
+          <p class="eyebrow">ADDITIONAL INFORMATION</p>
+          <h2>Certifications & <span>Languages</span></h2>
         </div>
 
         <div class="about-grid">
-          <article class="surface-card reveal">
-            <h3>Microsoft Certified: Azure AI Fundamentals (AI-900)</h3>
-            <p class="card-note">
-              Foundational certification covering core AI workloads and cloud data concepts.
-            </p>
-          </article>
 
-          <article class="surface-card reveal">
-            <h3>Data Science Certification Course</h3>
-            <p class="card-note">
-              Completed structured coursework in data analysis and analytical workflows.
-            </p>
-          </article>
+          <div class="about-card">
+            <h3>Learning & Development</h3>
 
-          <article class="surface-card reveal">
-            <h3>Languages Known</h3>
-            <ul class="tag-list">
-              <li>English</li>
-              <li>Telugu</li>
-              <li>German</li>
+            <p>
+              Currently developing practical data analytics
+              capabilities through structured learning and
+              hands-on projects.
+            </p>
+
+            <ul class="check-list">
+              <li>Advanced SQL and data analysis</li>
+              <li>Excel and spreadsheet reporting</li>
+              <li>Power BI and DAX</li>
+              <li>Tableau and data visualization</li>
             </ul>
-          </article>
+          </div>
+
+          <div class="about-card">
+            <h3>Languages</h3>
+
+            <div class="language-item">
+              <span>English</span>
+              <span class="language-level">Professional</span>
+            </div>
+
+            <div class="language-item">
+              <span>Telugu</span>
+              <span class="language-level">Fluent</span>
+            </div>
+
+            <div class="language-item">
+              <span>Hindi</span>
+              <span class="language-level">As applicable</span>
+            </div>
+
+            <div class="language-item">
+              <span>German</span>
+              <span class="language-level">B1 – Hören, Lesen, Sprechen</span>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION (Direct Web Form via Netlify Forms + Mailto + Copy Email) -->
+
+    <!-- CONTACT -->
     <section class="section section-alt" id="contact">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Contact</p>
-          <h2>Get in Touch</h2>
-          <p class="section-subtext">
-            Available for Entry-Level Data Analyst, Junior Data Analyst, and Associate Data Analyst
-            opportunities in India.
+
+        <div class="section-heading">
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2>Get In <span>Touch</span></h2>
+
+          <p class="section-description">
+            Have an opportunity or want to discuss my work?
+            Send me a message.
           </p>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-info reveal">
-            <div class="contact-item">
-              <span class="contact-label">Email</span>
-              <div class="email-row">
-                <a href="mailto:nandavardhan48@gmail.com" class="contact-link" id="directEmailLink">
-                  nandavardhan48@gmail.com
-                </a>
-                <button
-                  type="button"
-                  class="btn btn-outline btn-xs"
-                  id="copyEmailBtn"
-                  data-email="nandavardhan48@gmail.com"
-                >
-                  Copy Email
-                </button>
-              </div>
-              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
-            </div>
 
-            <div class="contact-item">
-              <span class="contact-label">Mobile</span>
-              <a href="tel:+919790894022" class="contact-link">+91 9790894022</a>
-            </div>
+          <div class="contact-information">
+            <h3>Contact Information</h3>
 
-            <div class="contact-item">
-              <span class="contact-label">Address</span>
-              <span class="contact-value">
-                7-33, Rameshwaram, Proddatur, 516310, Andhra Pradesh, India
-              </span>
-            </div>
-
-            <div class="contact-links">
-              <a
-                href="https://www.linkedin.com/in/nandavardhan-reddy-kopparthi-3b420b370"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                LinkedIn Profile
-              </a>
-              <a
-                href="https://github.com/Nandavardhan0798"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                GitHub Profile
-              </a>
-            </div>
-          </div>
-
-          <form
-            class="contact-form reveal"
-            id="contactForm"
-            name="contact"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            novalidate
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <p class="hidden-field" aria-hidden="true">
-              <label>Do not fill this out if you are human: <input name="bot-field" /></label>
+            <p>
+              I am interested in entry-level Data Analyst
+              opportunities and professional collaborations.
             </p>
 
-            <div class="form-group">
-              <label for="senderName">Your Name</label>
+            <div class="contact-detail">
+              <span class="contact-icon">@</span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:nandavardhan48@gmail.com">
+                  nandavardhan48@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <span class="contact-icon">☎</span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+919790894022">
+                  +91 9790894022
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <span class="contact-icon">⌖</span>
+              <div>
+                <small>Location</small>
+                <p>India</p>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="contact-form-wrapper">
+
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/xgakjyke"
+              method="POST">
+
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required></textarea>
+              </div>
+
               <input
-                type="text"
-                id="senderName"
-                name="name"
-                placeholder="Enter your name"
-                required
-              />
-            </div>
+                type="hidden"
+                name="_subject"
+                value="New Portfolio Contact Message">
 
-            <div class="form-group">
-              <label for="senderEmail">Your Email</label>
-              <input
-                type="email"
-                id="senderEmail"
-                name="email"
-                placeholder="you@company.com"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="messageBody">Message</label>
-              <textarea
-                id="messageBody"
-                name="message"
-                rows="4"
-                placeholder="Share role details or your inquiry..."
-                required
-              ></textarea>
-            </div>
-
-            <div class="form-actions-row">
-              <button type="submit" class="btn btn-primary" id="submitFormBtn">
-                Send Message
+              <button
+                type="submit"
+                class="btn btn-primary submit-button"
+                id="submitButton">
+                Send Message <span aria-hidden="true">→</span>
               </button>
-              <a
-                href="mailto:nandavardhan48@gmail.com?subject=Data%20Analyst%20Opportunity"
-                class="btn btn-outline btn-sm"
-              >
-                Open in Mail App
-              </a>
-            </div>
 
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
+              <p
+                id="formStatus"
+                class="form-status"
+                role="status"
+                aria-live="polite">
+              </p>
+
+            </form>
+
+          </div>
+
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="currentYear">2026</span> Nandavardhan Reddy Kopparthi. All rights reserved.</p>
-      <a href="#top" class="back-to-top">Back to Top</a>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <a href="#home" class="logo">
+        N<span>.</span>
+      </a>
+
+      <p>
+        © <span id="currentYear"></span>
+        Nandavardhan Reddy Kopparthi. All rights reserved.
+      </p>
+
+      <a href="#home" class="back-to-top">
+        Back to top ↑
+      </a>
+
     </div>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>
