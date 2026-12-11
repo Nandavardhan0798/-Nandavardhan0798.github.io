@@ -62,8 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       saasCaseStudyToggle.setAttribute("aria-expanded", String(nextState));
       saasCaseStudyToggle.textContent = nextState
-        ? "Hide Full Case Study ↑"
-        : "View Full Case Study ↓";
+        ? "Hide Case Study ↑"
+        : "Case Study ↓";
       saasCaseStudy.hidden = !nextState;
 
       if (nextState) {
