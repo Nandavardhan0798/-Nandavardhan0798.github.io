@@ -52,6 +52,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
 .container {
   width: min(92%, var(--container-width));
   margin: 0 auto;
@@ -280,87 +285,49 @@ a {
   color: var(--primary-light);
 }
 
-.hero-panel-wrapper {
+.hero-image-wrapper {
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 340px);
   margin: 0 auto;
 }
 
-.panel-glow {
+.image-glow {
   position: absolute;
-  inset: 12%;
+  inset: 10%;
   background: var(--primary);
   filter: blur(85px);
   opacity: 0.22;
-  pointer-events: none;
 }
 
-.hero-monogram-card {
+.profile-image,
+.photo-fallback {
   position: relative;
-  background: linear-gradient(160deg, #13213a 0%, #0d1628 100%);
-  border: 1px solid rgba(77, 145, 255, 0.45);
-  border-radius: 22px;
-  padding: 32px 26px;
-  text-align: center;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 25px;
+  border: 2px solid rgba(77, 145, 255, 0.5);
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.35);
 }
 
-.monogram-badge {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 16px;
-  border-radius: 24px;
-  display: flex;
+.photo-fallback {
+  display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(57, 136, 255, 0.16);
-  border: 1px solid rgba(104, 168, 255, 0.45);
+  background: var(--card);
   color: var(--primary-light);
-  font-size: 36px;
+  font-size: 80px;
   font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.monogram-role {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2.2px;
-  color: var(--text-muted);
-  margin-bottom: 22px;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.hero-stat {
-  background: rgba(8, 13, 26, 0.65);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 10px;
-}
-
-.hero-stat strong {
-  display: block;
-  font-size: 22px;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
-.hero-stat span {
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 .image-caption {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 14px;
+  position: relative;
+  margin: 20px auto 0;
+  padding: 11px 15px;
+  width: fit-content;
   border: 1px solid var(--border);
-  background: rgba(8, 13, 26, 0.72);
+  background: var(--card);
   border-radius: 30px;
   font-size: 12px;
   color: var(--text-muted);
@@ -1057,9 +1024,9 @@ a {
     order: 2;
   }
 
-  .hero-panel-wrapper {
+  .hero-image-wrapper {
     order: 1;
-    max-width: 320px;
+    max-width: 250px;
   }
 
   .hero h1 {
