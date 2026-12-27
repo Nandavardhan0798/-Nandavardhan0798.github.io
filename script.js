@@ -42,34 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-  }
-
-
-  // PROJECT 3 CASE STUDY TOGGLE
-  const saasCaseStudyToggle = document.getElementById("saasCaseStudyToggle");
-  const saasCaseStudy = document.getElementById("saasCaseStudy");
-
-  if (saasCaseStudyToggle && saasCaseStudy) {
-    saasCaseStudyToggle.addEventListener("click", () => {
-      const isExpanded = saasCaseStudyToggle.getAttribute("aria-expanded") === "true";
-      const nextState = !isExpanded;
-
-      saasCaseStudyToggle.setAttribute("aria-expanded", String(nextState));
-      saasCaseStudyToggle.textContent = nextState
-        ? "Hide Case Study ↑"
-        : "Case Study ↓";
-      saasCaseStudy.hidden = !nextState;
-
-      if (nextState) {
-        saasCaseStudy.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    });
   }
 
 
@@ -111,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // REVEAL ANIMATIONS
   const revealElements = document.querySelectorAll(
-    ".skill-card, .project-card, .about-card, .timeline-item"
+    ".skill-card, .project-showcase, .about-card, .timeline-item"
   );
 
   if ("IntersectionObserver" in window) {
@@ -130,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       },
       {
-        threshold: 0.12
+        threshold: 0.08
       }
     );
 
@@ -146,6 +118,71 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   }
+
+
+  // IMAGE LIGHTBOX
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxTriggers = document.querySelectorAll(".lightbox-trigger");
+
+  function openLightbox(src, caption, alt) {
+    if (!lightbox || !lightboxImage || !lightboxCaption) return;
+
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || caption || "Enlarged project image";
+    lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    document.body.classList.add("modal-open");
+
+    if (lightboxClose) {
+      lightboxClose.focus();
+    }
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+
+    lightbox.hidden = true;
+    lightboxImage.src = "";
+    lightboxCaption.textContent = "";
+    document.body.classList.remove("modal-open");
+  }
+
+  if (lightbox && lightboxTriggers.length > 0) {
+    lightboxTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const src = trigger.getAttribute("data-src");
+        const caption = trigger.getAttribute("data-caption");
+        const innerImg = trigger.querySelector("img");
+        const alt = innerImg ? innerImg.getAttribute("alt") : "";
+
+        if (src) {
+          openLightbox(src, caption, alt);
+        }
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+
+  // GLOBAL ESCAPE KEY HANDLER
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+      closeLightbox();
+    }
+  });
 
 
   // AUTOMATIC FOOTER YEAR
